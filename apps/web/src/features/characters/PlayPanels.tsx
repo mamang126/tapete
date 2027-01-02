@@ -8,10 +8,9 @@ import { allEntriesQuery } from "../manual/api";
 import { Term } from "../manual/TermPanel";
 import { roomsQuery } from "../rooms/api";
 import type { FullCharacter } from "./api";
+import { CoinPanel } from "./CoinPanel";
 import { useNames } from "./labels";
 import type { Play } from "./usePlay";
-
-const COINS = ["cp", "sp", "ep", "gp", "pp"] as const;
 
 export function InventoryPanel({
   state,
@@ -158,29 +157,7 @@ export function InventoryPanel({
         </Button>
       </fieldset>
 
-      <fieldset className="grid grid-cols-3 gap-2">
-        <legend className="font-semibold">{t("characters.play.coins")}</legend>
-        {COINS.map((coin) => (
-          <label key={coin} className="flex flex-col gap-1 text-sm">
-            {t(`manual.coins.${coin}`)}
-            <input
-              // Remounted when the stored amount changes (undo, another device).
-              key={state.coins[coin] ?? 0}
-              className={inputClass}
-              type="number"
-              inputMode="numeric"
-              min={0}
-              defaultValue={state.coins[coin] ?? 0}
-              onBlur={(e) => {
-                const amount = Math.max(0, Math.floor(Number(e.target.value)));
-                if (amount !== (state.coins[coin] ?? 0)) {
-                  void play.run({ type: "coins", coin, amount });
-                }
-              }}
-            />
-          </label>
-        ))}
-      </fieldset>
+      <CoinPanel state={state} play={play} />
     </div>
   );
 }

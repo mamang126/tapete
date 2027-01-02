@@ -123,7 +123,7 @@ Si el despliegue falla o la comprobación no responde, di qué versión ha queda
 
 ## Dónde está cada cosa (fase 3)
 
-- Reglas de personaje: `packages/system-dnd5e/src/`: `character.ts` (elecciones, estado y migraciones), `engine/` (hoja con desglose, opciones, validación, recomendaciones, asistente, partida y tiradas), `pregenerated.ts` y `reference-cases.ts`. La web importa en tiempo de ejecución solo `@role-manager/system-dnd5e/changes`.
+- Reglas de personaje: `packages/system-dnd5e/src/`: `character.ts` (elecciones, estado y migraciones), `engine/` (hoja con desglose, opciones, validación, recomendaciones, asistente, partida y tiradas), `pregenerated.ts` y `reference-cases.ts`. La web importa en tiempo de ejecución solo `@role-manager/system-dnd5e/changes` y `/coins` (D-98).
 - Datos de creación: `content/es/creation.json`, generado por `scripts/creation.ts`.
 - Dados: fórmulas y generador en `packages/core/src/dice.ts`; colores en `packages/protocol/src/dice.ts`.
 - API: `apps/server/src/routes/characters.ts` y `rolls.ts`. Lo que ve cada uno se construye campo a campo. Las tiradas ocultas se filtran con `canSeeRoll`.

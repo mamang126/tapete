@@ -142,6 +142,23 @@ test("se empieza un personaje, se sigue en otro dispositivo y se abre su hoja", 
     tablet.getByRole("button", { name: "Iniciativa", exact: true }),
   ).toBeVisible();
 
+  // Coins are called by their name, and a calculator says what they are worth.
+  await tablet.getByRole("tab", { name: "Equipo" }).click();
+  const gear = tablet.getByRole("tabpanel", { name: "Equipo" });
+  await expect(gear.getByLabel("Platino (ppt)")).toBeVisible();
+  await gear.getByRole("button", { name: "Calculadora de monedas" }).click();
+  const coins = tablet.getByRole("dialog", { name: "Calculadora de monedas" });
+  await expect(coins).toContainText("1 po = 10 pp = 100 pc");
+  await expect(coins.getByRole("status")).toHaveText("1 po = 10 pp");
+  await coins.getByLabel("Cantidad").fill("15");
+  await coins.getByLabel("De", { exact: true }).selectOption("sp");
+  await coins.getByLabel("A", { exact: true }).selectOption("gp");
+  await expect(coins.getByRole("status")).toHaveText(
+    "15 pp = 1 po y sobran 5 pp",
+  );
+  await expectFitsScreen(tablet);
+  await coins.getByRole("button", { name: "Cerrar" }).click();
+
   // A label the glossary does not have opens the passage of the rule that says it.
   await tablet.getByRole("tab", { name: "Conjuros" }).click();
   await tablet

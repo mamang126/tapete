@@ -20,6 +20,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./content": "./src/content.ts",
-    "./changes": "./src/changes.ts"
+    "./changes": "./src/changes.ts",
+    "./coins": "./src/coins.ts"
   }
 }

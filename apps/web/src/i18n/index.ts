@@ -15,6 +15,7 @@ import { sheetViewEs } from "./sheetView.es";
 import { charactersViewEs } from "./charactersView.es";
 import { combatEs } from "./combat.es";
 import { turnEs } from "./turn.es";
+import { coinsEs } from "./coins.es";
 import type { labEs } from "./lab";
 
 export const defaultNS = "translation";
@@ -35,6 +36,7 @@ export const resources = {
     room: roomEs,
     combat: combatEs,
     turn: turnEs,
+    coins: coinsEs,
   },
 } as const;
 
